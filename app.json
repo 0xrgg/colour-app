@@ -9,6 +9,9 @@
     "ios": {
       "supportsTablet": true
     },
+    "experiments": {
+      "baseUrl": "/colour-app"
+    },    
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
