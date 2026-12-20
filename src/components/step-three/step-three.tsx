@@ -40,28 +40,21 @@ export default function StepThree( { selectedColour, selectedMoods, styles: pare
         <View>
             <View style={parentStyles.card}>
 
-              {!!loading ? (
-                <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                    <Text style={[parentStyles.sectionTitle, styles.textLabel]}> Finding your colours </Text>
-                    <ActivityIndicator size="large" color='#2b694f' />
-                </View>
-              ) : (
-                <View>
+                <View style={styles.content}>
                     <Text style={parentStyles.sectionTitle}>
                         Selected colour
                     </Text>
                     <SelectedColour colour={selectedColour} />
 
-                    <Text style={[parentStyles.sectionTitle, styles.textLabel]}>
-                    Suggested palette
-                    </Text>         
-                    <Text style={parentStyles.sectionTitle}>
+                    <View style={styles.paletteHeader}>
+                        <Text style={parentStyles.sectionTitle}>Suggested palette</Text>
+                        {loading && <ActivityIndicator size="small" color="#2b694f" />}
+                    </View>
 
-                    </Text>                
                     <View style={styles.container}>
                         {loading ? (
                             Array.from({ length: 3 }).map((_, index) => (
-                                <Skeleton key={index} width="100%" height={110} style={styles.colourBox} />
+                                <Skeleton key={index} width="30%" height={110} borderRadius={12} />
                             ))
                         ) : (
                             colourSuggestions?.map((colour, index) => (
@@ -76,11 +69,17 @@ export default function StepThree( { selectedColour, selectedMoods, styles: pare
                         )}
                     </View>
 
-                    <Text style={parentStyles.sectionTitle}>
-                    {description}
-                    </Text>                          
+                    {loading ? (
+                        <View style={styles.descriptionSkeleton}>
+                            <Skeleton width="100%" height={12} borderRadius={6} />
+                            <Skeleton width="70%" height={12} borderRadius={6} />
+                        </View>
+                    ) : (
+                        <Text style={styles.description}>
+                            {description}
+                        </Text>
+                    )}
                 </View>
-              )}
 
 
                 
@@ -90,8 +89,25 @@ export default function StepThree( { selectedColour, selectedMoods, styles: pare
 }
 
 const styles = StyleSheet.create({
-    textLabel: {
-        paddingBottom: 2
+    content: {
+        gap: 8,
+    },
+    paletteHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        paddingBottom: 10,
+    },
+    description: {
+        fontSize: 15,
+        fontStyle: 'italic',
+        lineHeight: 22,
+        color: '#20242B',
+        marginTop: 8,
+    },
+    descriptionSkeleton: {
+        gap: 8,
+        marginTop: 12,
     },
     container: {
         flexDirection: 'row',

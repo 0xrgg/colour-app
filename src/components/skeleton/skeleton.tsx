@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, StyleSheet, ViewStyle } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Animated, Platform, StyleSheet, ViewStyle } from 'react-native';
 
 interface SkeletonProps {
     width: number | `${number}%`;
@@ -14,14 +14,29 @@ export default function Skeleton({
     borderRadius = 8,
     style
 }: SkeletonProps) {
+    const [opacity] = useState(() => new Animated.Value(1));
+
+    useEffect(() => {
+        const nativeDriver = Platform.OS !== 'web';
+        const pulse = Animated.loop(
+            Animated.sequence([
+                Animated.timing(opacity, { toValue: 0.5, duration: 700, useNativeDriver: nativeDriver }),
+                Animated.timing(opacity, { toValue: 1, duration: 700, useNativeDriver: nativeDriver }),
+            ])
+        );
+        pulse.start();
+        return () => pulse.stop();
+    }, [opacity]);
+
     return (
-        <View
+        <Animated.View
             style={[
                 styles.skeleton,
                 {
                     width,
                     height,
-                    borderRadius
+                    borderRadius,
+                    opacity
                 },
                 style
             ]}
